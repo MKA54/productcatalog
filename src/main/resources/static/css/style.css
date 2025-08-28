@@ -1,0 +1,25 @@
+.link {
+    text-decoration: none;
+    color: #000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 45px;
+    height: 35px;
+    border-radius: 3px;
+    background-color: red;
+}
+.link_update {
+    background-color: orange;
+}
+.link_button {
+    font-size: 18px;
+}
+.link_cancel {
+    width: 120px;
+    height: 35px;
+}
+
+.display_none {
+    display: none
+}
