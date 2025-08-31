@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="ru">
+<head>
+    <title>Таблица категорий</title>
+</head>
+<body>
+<form th:fragment="table_categories(categories, categoryUpdateDTO)" th:method="POST"
+      action="#" th:action="@{/update-category}" th:object="${categoryUpdateDTO}">
+    <table class="table mb-5 w-75">
+        <thead>
+        <tr>
+            <th scope="col">ИД</th>
+            <th scope="col">Наименование</th>
+            <th scope="col">Краткое описание</th>
+            <th scope="col">Редактировать</th>
+            <th scope="col">Удалить</th>
+        </tr>
+        </thead>
+        <tbody th:each="category, iStat : ${categories}">
+        <tr th:classappend="${category.isUpdate} ? 'display_none' : ''">
+            <td th:text="${category.id}"></td>
+            <td th:text="${category.name}"></td>
+            <td th:text="${category.description}"></td>
+            <td>
+                <a th:href="@{/is-update-category(id=${category.id})}"
+                   class="link link_update link_button">X</a></td>
+            <td>
+                <a th:href="@{/delete-category(id=${category.id})}"
+                   class="link link_button">X</a></td>
+        </tr>
+        <tr th:classappend="${category.isUpdate} ? '' : 'display_none'">
+            <td>
+                <label class="form-label">
+                    <input type="text"
+                           th:value="${categoryUpdateDTO.id}"
+                           th:id="'categoryID' + ${iStat.index}"
+                           th:name="'categoryIdName' + ${iStat.index}"
+                           class="form-control"
+                           autocomplete="id"
+                           th:aria-describedby="'categoryIDHelpBlockUpdate' + ${iStat.index}"
+                           readonly/>
+                </label>
+                <div th:id="'categoryIDHelpBlockUpdate' + ${iStat.index}" class="form-text">
+                    Если ИД не подставился, нажмите кнопку отмена и ещё раз попробуйте отредактировать.
+                </div>
+            </td>
+            <td>
+                <div class="mb-1">
+                    <label class="form-label">
+                        <input type="text"
+                               th:value="${categoryUpdateDTO.name}"
+                               th:id="'categoryName' + ${iStat.index}"
+                               th:name="'categoryName' + ${iStat.index}"
+                               placeholder="Наименование"
+                               class="form-control"
+                               autocomplete="name"/>
+                    </label>
+                </div>
+            </td>
+            <td>
+                <div>
+                    <div class="mb-1">
+                        <label class="form-label">
+                            <input type="text"
+                                   th:value="${categoryUpdateDTO.description}"
+                                   th:id="'categoryIDDescription' + ${iStat.index}"
+                                   th:name="'categoryDescription' + ${iStat.index}"
+                                   class="form-control"
+                                   placeholder="Краткое описание"/>
+                        </label>
+                    </div>
+                </div>
+            </td>
+            <td>
+                <button type="button"
+                        class="btn btn-success mb-2"
+                        th:onclick="'saveChange(' + ${categoryUpdateDTO.id} + ')'">Сохранить
+                </button>
+            </td>
+            <td>
+                <a th:href="@{/cancel-update-category(id=${category.id})}"
+                   class="link link_button link_size">Отмена</a>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</form>
+</body>
+</html>

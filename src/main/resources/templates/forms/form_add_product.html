@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="ru">
+<head>
+    <title>Добавить продукт</title>
+</head>
+<body>
+<form th:fragment="form_add_product(productDTO)" th:method="POST" action="#" th:action="@{/add-product}"
+      th:object="${productDTO}" class="form w-50 mb-4"
+      enctype="multipart/form-data">
+    <div class="mb-1">
+        <label for="product_name" class="form-label"></label>
+        <input type="text" id="product_name" th:field="*{name}" aria-describedby="productNameHelpBlock"
+               autocomplete="name" class="form-control" placeholder="Наименование" required/>
+        <div id="productNameHelpBlock" class="form-text">
+            Наименование не должно быть пустым и может быть от 2 до 64 символов.
+        </div>
+        <div th:if="${#fields.hasErrors('name')}" th:errors="*{name}" class="text-danger"></div>
+    </div>
+    <div class="mb-1">
+        <label for="product_description" class="form-label"></label>
+        <input type="text" id="product_description" th:field="*{description}" class="form-control"
+               placeholder="Описание"/>
+    </div>
+    <div class="mb-1">
+        <label for="product_price" class="form-label"></label>
+        <input type="text" id="product_price" th:field="*{price}" class="form-control" placeholder="Цена"/>
+        <div th:if="${#fields.hasErrors('price')}" th:errors="*{price}" class="text-danger"></div>
+    </div>
+    <div class="mb-1">
+        <label for="image" class="mb-1"></label>
+        <input type="file" id="image" name="file" class="form-control" accept="image/*"/>
+    </div>
+    <div class="mb-2">
+        <label for="category_select" class="form-label"></label>
+        <select class="form-select" name="category" id="category_select" th:field="*{category.id}">
+            <option
+                    th:each="category : ${categories}"
+                    th:value="${category.id}"
+                    th:text="${category.name}">
+            </option>
+        </select>
+        <div th:if="${#fields.hasErrors('category')}" th:errors="*{category}" class="text-danger"></div>
+    </div>
+    <button type="submit" class="btn btn-success">Создать продукт</button>
+</form>
+</body>
+</html>

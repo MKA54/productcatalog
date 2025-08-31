@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="ru">
+<head>
+    <title>Таблица продуктов</title>
+</head>
+<body>
+<form th:fragment="table_products(products, productUpdateDTO)" th:method="POST" action="#"
+      th:action="@{/update-product}" th:object="${productUpdateDTO}">
+    <table class="table mt-3 w-100">
+        <thead>
+        <tr>
+            <th scope="col">ИД</th>
+            <th scope="col">Наименование</th>
+            <th scope="col">Описание</th>
+            <th scope="col">Цена</th>
+            <th scope="col">Изображение</th>
+            <th scope="col">Категория</th>
+            <th scope="col">Дата добавления в каталог</th>
+            <th scope="col">Статус</th>
+            <th scope="col">Редактировать</th>
+            <th scope="col">Удалить</th>
+        </tr>
+        </thead>
+        <tbody th:each="product, iStatPr : ${products}">
+        <tr th:classappend="${product.isUpdate} ? 'display_none' : ''">
+            <td th:text="${product.id}"></td>
+            <td th:text="${product.name}"></td>
+            <td th:text="${product.description}"></td>
+            <td th:text="${#numbers.formatCurrency(product.price)}"></td>
+            <td>
+                <img th:src="@{${product.imagePath != null ? product.imagePath : '/images/default.jpg'}}" width="50"
+                     height="50" alt="изображение">
+            </td>
+            <td th:text="${product.category != null ? product.category.name : ''}"></td>
+            <td th:text="${product.dateAddToCatalog}"></td>
+            <td th:text="${product.isActive ? 'активен' : 'не активен'}"></td>
+            <td>
+                <a th:href="@{/is-update-product(id=${product.id})}"
+                   class="link link_update link_button">X</a></td>
+            <td>
+                <a th:href="@{/delete-product(id=${product.id})}"
+                   class="link link_button">X</a></td>
+        </tr>
+
+        <tr th:classappend="${product.isUpdate} ? '' : 'display_none'">
+            <td>
+                <label class="form-label">
+                    <input type="text" style="width: 50px;"
+                           th:id="'productIDUpdateDTO' + ${iStatPr.index}"
+                           th:field="*{id}"
+                           class="form-control"
+                           autocomplete="id"
+                           readonly/>
+                </label>
+                <div th:if="${#fields.hasErrors('id')}" th:errors="*{id}"
+                     class="text-danger"></div>
+            </td>
+            <td>
+                <div class="mb-1">
+                    <label class="form-label">
+                        <input type="text"
+                               th:id="'product_update_name' + ${iStatPr.index}"
+                               th:field="*{name}"
+                               th:value="*{name}"
+                               placeholder="Наименование"
+                               class="form-control"
+                               autocomplete="name"/>
+                    </label>
+                    <div th:if="${#fields.hasErrors('name')}" th:errors="*{name}"
+                         class="text-danger"></div>
+                </div>
+            </td>
+            <td>
+                <div class="mb-1">
+                    <label class="form-label">
+                        <input type="text"
+                               th:id="'product_update_description' + ${iStatPr.index}"
+                               th:field="*{description}"
+                               th:value="*{description}"
+                               placeholder="Описание"
+                               class="form-control"/>
+                    </label>
+                </div>
+            </td>
+            <td>
+                <div class="mb-1">
+                    <label class="form-label">
+                        <input type="text"
+                               th:id="'product_update_price' + ${iStatPr.index}"
+                               th:field="*{price}"
+                               th:value="*{price}"
+                               placeholder="Цена"
+                               class="form-control"/>
+                    </label>
+                    <div th:if="${#fields.hasErrors('price')}" th:errors="*{price}"
+                         class="text-danger"></div>
+                </div>
+            </td>
+            <td>
+                <img th:src="@{${productUpdateDTO.imagePath != null ? productUpdateDTO.imagePath : '/images/default.jpg'}}"
+                     width="50"
+                     height="50" alt="изображение">
+            </td>
+            <td>
+                <div>
+                    <select class="form-select" name="category" aria-label="Категории"
+                            th:field="*{category.id}">
+                        <option
+                                th:each="category : ${categoriesSelectProduct}"
+                                th:value="${category.id}"
+                                th:text="${category.name}"
+                                th:selected="${value == category.id}">
+                        </option>
+                    </select>
+                </div>
+            </td>
+            <td>
+                <label class="form-label">
+                    <input type="text"
+                           th:id="'productDateAddToCatalogUpdateDTO' + ${iStatPr.index}"
+                           th:field="*{dateAddToCatalog}"
+                           class="form-control"
+                           readonly/>
+                </label>
+            </td>
+            <td>
+                <div th:text="${productUpdateDTO.isActive ? 'активен' : 'не активен'}"></div>
+                <label class="form-label visibility_hidden">
+                    <input type="text" style="width: 1px; height: 1px;"
+                           th:field="*{isActive}"/>
+                </label>
+            </td>
+            <td>
+                <button type="submit" class="btn btn-success">Сохранить</button>
+            </td>
+            <td>
+                <a th:href="@{/cancel-update-product(id=${productUpdateDTO.id})}"
+                   class="link link_button link_size">Отмена</a>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</form>
+</body>
+</html>

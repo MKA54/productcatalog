@@ -15,11 +15,15 @@
 .link_button {
     font-size: 18px;
 }
-.link_cancel {
+.link_size {
     width: 120px;
     height: 35px;
 }
 
 .display_none {
     display: none
+}
+
+.visibility_hidden {
+    visibility: hidden;
 }

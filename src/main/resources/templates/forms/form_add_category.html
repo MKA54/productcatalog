@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="ru">
+<head>
+    <title>Форма категории</title>
+</head>
+<body>
+<form th:fragment="form_add_category(categoryDTO)" th:method="POST" action="#"
+      th:action="@{/add-category}" th:object="${categoryDTO}" class="form w-50 mb-5">
+    <div class="mb-1">
+        <label class="form-label">
+            <input th:type="text" id="category_name" th:field="*{name}" placeholder="Наименование" class="form-control"
+                   autocomplete="name" aria-describedby="categoryNameHelpBlock" required/>
+        </label>
+        <div id="categoryNameHelpBlock" class="form-text">
+            Наименование не должно быть пустым и может быть от 2 до 64 символов.
+        </div>
+        <div th:if="${#fields.hasErrors('name')}" th:errors="*{name}" class="text-danger"></div>
+    </div>
+    <div class="mb-1">
+        <label class="form-label">
+            <input th:type="text" id="category_description" th:field="*{description}" class="form-control"
+                   placeholder="Краткое описание"/>
+        </label>
+    </div>
+    <button type="submit" class="btn btn-success mb-2">Создать категорию</button>
+</form>
+</body>
+</html>

@@ -18,7 +18,7 @@ public class CategoryService implements ICategoryService {
 
     @Override
     public List<CategoryDTO> getAllCategories() {
-        List<Category> categories = categoryRepository.findAll();
+        List<Category> categories = categoryRepository.findAllByOrderByIdAsc();
 
         return categories
                 .stream()
