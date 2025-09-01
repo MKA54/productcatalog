@@ -10,13 +10,14 @@ import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.constraints.NotNull;
 import lombok.AllArgsConstructor;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
-import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import java.io.File;
 import java.io.IOException;
@@ -64,51 +65,23 @@ public class ProductController {
         return "redirect:/";
     }
 
-    @PostMapping("/update-product")
     @Operation(summary = "Обновить")
-    public String updateProduct(Model model, @Validated({Update.class, Create.class})
-                                @ModelAttribute("productUpdateDTO") ProductDTO productUpdateDTO,
-                                BindingResult result) {
-        if (result.hasErrors()) {
-            model.addAttribute("products", productService.getAllProducts());
-            model.addAttribute("categories", categoryService.getAllCategories());
-            model.addAttribute("categoryUpdateDTO", new CategoryDTO());
-            model.addAttribute("categoryDTO", new CategoryDTO());
-            model.addAttribute("productDTO", new ProductDTO());
-
-            return "home";
+    @PostMapping("/update-product")
+    @ResponseBody
+    public ResponseEntity<String> updateProduct(@Validated(Create.class) ProductDTO productDTO) {
+        if (productDTO == null) {
+            return ResponseEntity.status(HttpStatus.BAD_REQUEST)
+                    .body("Ошибка при обновлении продукта");
         }
 
-        if (productService.getProductById(productUpdateDTO.getId()) == null) {
-            return "redirect:/";
-        }
+        productService.updateProduct(productDTO);
 
-        productUpdateDTO.setUpdate(false);
-
-        if (productUpdateDTO.getCategory() == null ||
-                productUpdateDTO.getCategory().getId() == null) {
-            productUpdateDTO.setCategory(null);
-        }
-
-        productService.updateProduct(ProductDTO.builder().
-                id(productUpdateDTO.getId()).
-                name(productUpdateDTO.getName()).
-                description(productUpdateDTO.getDescription()).
-                price(productUpdateDTO.getPrice()).
-                imagePath(productUpdateDTO.getImagePath()).
-                dateAddToCatalog(productUpdateDTO.getDateAddToCatalog()).
-                isActive(productUpdateDTO.getIsActive()).
-                isUpdate(productUpdateDTO.getIsActive()).
-                category(productUpdateDTO.getCategory()).
-                build());
-
-        return "redirect:/";
+        return ResponseEntity.ok("Успешно обновлено");
     }
 
     @GetMapping("/is-update-product")
     @Operation(summary = "Перевести в состояние обновления")
-    public String isUpdateProduct(@RequestParam("id") @NotNull Long id,
-                                  RedirectAttributes redirectAttributes) {
+    public String isUpdateProduct(@RequestParam("id") @NotNull Long id) {
         ProductDTO productDTO = productService.getProductById(id);
 
         if (productDTO == null) {
@@ -117,23 +90,6 @@ public class ProductController {
 
         productDTO.setUpdate(true);
         productService.updateProduct(productDTO);
-
-        ProductDTO productUpdateDTO = ProductDTO.builder()
-                .id(productDTO.getId())
-                .name(productDTO.getName())
-                .description(productDTO.getDescription())
-                .price(productDTO.getPrice())
-                .imagePath(productDTO.getImagePath())
-                .dateAddToCatalog(productDTO.getDateAddToCatalog())
-                .isActive(productDTO.getIsActive())
-                .isUpdate(false)
-                .build();
-
-        if (productDTO.getCategory() != null) {
-            productUpdateDTO.setCategory(productDTO.getCategory());
-        }
-
-        redirectAttributes.addFlashAttribute("productUpdateDTO", productUpdateDTO);
 
         return "redirect:/";
     }

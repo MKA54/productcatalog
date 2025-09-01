@@ -7,7 +7,6 @@ import com.example.productcatalog.service.Impl.CategoryService;
 import com.example.productcatalog.service.Impl.ProductService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
-import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import lombok.AllArgsConstructor;
 import org.springframework.http.HttpStatus;
@@ -30,20 +29,13 @@ public class CategoryController {
     @Operation(summary = "Обновить")
     @PostMapping("/update-category")
     @ResponseBody
-    public ResponseEntity<String> updateCategory(@RequestParam("id") @NotNull Long id,
-                                                 @RequestParam("name") @NotNull @NotBlank String name,
-                                                 @RequestParam("description") String description) {
-        if (categoryService.getCategoryById(id) == null) {
+    public ResponseEntity<String> updateCategory(CategoryDTO categoryDTO) {
+        if (categoryDTO == null) {
             return ResponseEntity.status(HttpStatus.BAD_REQUEST)
-                    .body("Ошибка при обновлении категории: " + id);
+                    .body("Ошибка при обновлении категории");
         }
 
-        categoryService.updateCategory(CategoryDTO.builder().
-                id(id).
-                name(name).
-                description(description).
-                isUpdate(false).
-                build());
+        categoryService.updateCategory(categoryDTO);
 
         return ResponseEntity.ok("Успешно обновлено");
     }

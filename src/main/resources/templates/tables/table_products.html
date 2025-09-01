@@ -4,8 +4,7 @@
     <title>Таблица продуктов</title>
 </head>
 <body>
-<form th:fragment="table_products(products, productUpdateDTO)" th:method="POST" action="#"
-      th:action="@{/update-product}" th:object="${productUpdateDTO}">
+<div th:fragment="table_products(products)">
     <table class="table mt-3 w-100">
         <thead>
         <tr>
@@ -45,38 +44,35 @@
         <tr th:classappend="${product.isUpdate} ? '' : 'display_none'">
             <td>
                 <label class="form-label">
-                    <input type="text" style="width: 50px;"
-                           th:id="'productIDUpdateDTO' + ${iStatPr.count}"
-                           th:field="*{id}"
+                    <input type="text"
+                           th:id="'productUpdateID' + ${iStatPr.count}"
+                           th:name="'productUpdateID' + ${iStatPr.count}"
+                           th:value="${product.id}"
                            class="form-control"
                            autocomplete="id"
                            readonly/>
                 </label>
-                <div th:if="${#fields.hasErrors('id')}" th:errors="*{id}"
-                     class="text-danger"></div>
             </td>
             <td>
                 <div class="mb-1">
                     <label class="form-label">
                         <input type="text"
-                               th:id="'product_update_name' + ${iStatPr.count}"
-                               th:field="*{name}"
-                               th:value="*{name}"
+                               th:id="'productUpdateName' + ${iStatPr.count}"
+                               th:name="'productUpdateName' + ${iStatPr.count}"
+                               th:value="${product.name}"
                                placeholder="Наименование"
                                class="form-control"
                                autocomplete="name"/>
                     </label>
-                    <div th:if="${#fields.hasErrors('name')}" th:errors="*{name}"
-                         class="text-danger"></div>
                 </div>
             </td>
             <td>
                 <div class="mb-1">
                     <label class="form-label">
                         <input type="text"
-                               th:id="'product_update_description' + ${iStatPr.count}"
-                               th:field="*{description}"
-                               th:value="*{description}"
+                               th:id="'productUpdateDescription' + ${iStatPr.count}"
+                               th:name="'productUpdateDescription' + ${iStatPr.count}"
+                               th:value="${product.description}"
                                placeholder="Описание"
                                class="form-control"/>
                     </label>
@@ -86,25 +82,23 @@
                 <div class="mb-1">
                     <label class="form-label">
                         <input type="text"
-                               th:id="'product_update_price' + ${iStatPr.count}"
-                               th:field="*{price}"
-                               th:value="*{price}"
+                               th:id="'productUpdatePrice' + ${iStatPr.count}"
+                               th:name="'productUpdatePrice' + ${iStatPr.count}"
+                               th:value="${product.price}"
                                placeholder="Цена"
                                class="form-control"/>
                     </label>
-                    <div th:if="${#fields.hasErrors('price')}" th:errors="*{price}"
-                         class="text-danger"></div>
                 </div>
             </td>
             <td>
-                <img th:src="@{${productUpdateDTO.imagePath != null ? productUpdateDTO.imagePath : '/images/default.jpg'}}"
+                <img th:src="@{${product.imagePath != null ? product.imagePath : '/images/default.jpg'}}"
                      width="50"
                      height="50" alt="изображение">
             </td>
             <td>
                 <div>
-                    <select class="form-select" name="category" aria-label="Категории"
-                            th:field="*{category.id}">
+                    <select th:id="'productUpdateCategory' + ${iStatPr.count}" class="form-select"
+                            th:name="'productUpdateCategory' + ${iStatPr.count}" aria-label="Категории">
                         <option
                                 th:each="category : ${categoriesSelectProduct}"
                                 th:value="${category.id}"
@@ -117,29 +111,36 @@
             <td>
                 <label class="form-label">
                     <input type="text"
-                           th:id="'productDateAddToCatalogUpdateDTO' + ${iStatPr.count}"
-                           th:field="*{dateAddToCatalog}"
+                           th:value="${product.dateAddToCatalog}"
+                           th:id="'productUpdateDateAddToCatalog' + ${iStatPr.count}"
+                           th:name="'productUpdateDateAddToCatalog' + ${iStatPr.count}"
                            class="form-control"
                            readonly/>
                 </label>
             </td>
             <td>
-                <div th:text="${productUpdateDTO.isActive ? 'активен' : 'не активен'}"></div>
+                <div th:text="${product.isActive ? 'активен' : 'не активен'}"></div>
                 <label class="form-label visibility_hidden">
                     <input type="text" style="width: 1px; height: 1px;"
-                           th:field="*{isActive}"/>
+                           th:value="${product.isActive}"
+                           th:id="'productUpdateIsActive' + ${iStatPr.count}"
+                           th:name="'productUpdateIsActive' + ${iStatPr.count}"
+                           class="form-control">
                 </label>
             </td>
             <td>
-                <button type="submit" class="btn btn-success">Сохранить</button>
+                <button type="button"
+                        class="btn btn-success mb-2"
+                        th:onclick="'saveChangeUpdateProductButton(' + ${product.id} + ')'">Сохранить
+                </button>
             </td>
             <td>
-                <a th:href="@{/cancel-update-product(id=${productUpdateDTO.id})}"
+                <a th:href="@{/cancel-update-product(id=${product.id})}"
                    class="link link_button link_size">Отмена</a>
             </td>
         </tr>
         </tbody>
     </table>
-</form>
+</div>
 </body>
 </html>
