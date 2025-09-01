@@ -4,8 +4,7 @@
     <title>Таблица категорий</title>
 </head>
 <body>
-<form th:fragment="table_categories(categories, categoryUpdateDTO)" th:method="POST"
-      action="#" th:action="@{/update-category}" th:object="${categoryUpdateDTO}">
+<div th:fragment="table_categories(categories)">
     <table class="table mb-5 w-75">
         <thead>
         <tr>
@@ -32,15 +31,15 @@
             <td>
                 <label class="form-label">
                     <input type="text"
-                           th:value="${categoryUpdateDTO.id}"
-                           th:id="'categoryID' + ${iStat.index}"
-                           th:name="'categoryIdName' + ${iStat.index}"
+                           th:value="${category.id}"
+                           th:id="'categoryUpdateID' + ${iStat.count}"
+                           th:name="'categoryIdName' + ${iStat.count}"
                            class="form-control"
                            autocomplete="id"
-                           th:aria-describedby="'categoryIDHelpBlockUpdate' + ${iStat.index}"
+                           th:aria-describedby="'categoryIDHelpBlockUpdate' + ${iStat.count}"
                            readonly/>
                 </label>
-                <div th:id="'categoryIDHelpBlockUpdate' + ${iStat.index}" class="form-text">
+                <div th:id="'categoryIDHelpBlockUpdate' + ${iStat.count}" class="form-text">
                     Если ИД не подставился, нажмите кнопку отмена и ещё раз попробуйте отредактировать.
                 </div>
             </td>
@@ -48,9 +47,9 @@
                 <div class="mb-1">
                     <label class="form-label">
                         <input type="text"
-                               th:value="${categoryUpdateDTO.name}"
-                               th:id="'categoryName' + ${iStat.index}"
-                               th:name="'categoryName' + ${iStat.index}"
+                               th:value="${category.name}"
+                               th:id="'categoryUpdateName' + ${iStat.count}"
+                               th:name="'categoryName' + ${iStat.count}"
                                placeholder="Наименование"
                                class="form-control"
                                autocomplete="name"/>
@@ -62,9 +61,9 @@
                     <div class="mb-1">
                         <label class="form-label">
                             <input type="text"
-                                   th:value="${categoryUpdateDTO.description}"
-                                   th:id="'categoryIDDescription' + ${iStat.index}"
-                                   th:name="'categoryDescription' + ${iStat.index}"
+                                   th:value="${category.description}"
+                                   th:id="'categoryUpdateDescription' + ${iStat.count}"
+                                   th:name="'categoryDescription' + ${iStat.count}"
                                    class="form-control"
                                    placeholder="Краткое описание"/>
                         </label>
@@ -74,7 +73,7 @@
             <td>
                 <button type="button"
                         class="btn btn-success mb-2"
-                        th:onclick="'saveChange(' + ${categoryUpdateDTO.id} + ')'">Сохранить
+                        th:onclick="'saveChangeUpdateCategoryButton(' + ${category.id} + ')'">Сохранить
                 </button>
             </td>
             <td>
@@ -84,6 +83,6 @@
         </tr>
         </tbody>
     </table>
-</form>
+</div>
 </body>
 </html>

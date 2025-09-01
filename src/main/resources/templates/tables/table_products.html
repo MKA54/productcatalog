@@ -46,7 +46,7 @@
             <td>
                 <label class="form-label">
                     <input type="text" style="width: 50px;"
-                           th:id="'productIDUpdateDTO' + ${iStatPr.index}"
+                           th:id="'productIDUpdateDTO' + ${iStatPr.count}"
                            th:field="*{id}"
                            class="form-control"
                            autocomplete="id"
@@ -59,7 +59,7 @@
                 <div class="mb-1">
                     <label class="form-label">
                         <input type="text"
-                               th:id="'product_update_name' + ${iStatPr.index}"
+                               th:id="'product_update_name' + ${iStatPr.count}"
                                th:field="*{name}"
                                th:value="*{name}"
                                placeholder="Наименование"
@@ -74,7 +74,7 @@
                 <div class="mb-1">
                     <label class="form-label">
                         <input type="text"
-                               th:id="'product_update_description' + ${iStatPr.index}"
+                               th:id="'product_update_description' + ${iStatPr.count}"
                                th:field="*{description}"
                                th:value="*{description}"
                                placeholder="Описание"
@@ -86,7 +86,7 @@
                 <div class="mb-1">
                     <label class="form-label">
                         <input type="text"
-                               th:id="'product_update_price' + ${iStatPr.index}"
+                               th:id="'product_update_price' + ${iStatPr.count}"
                                th:field="*{price}"
                                th:value="*{price}"
                                placeholder="Цена"
@@ -117,7 +117,7 @@
             <td>
                 <label class="form-label">
                     <input type="text"
-                           th:id="'productDateAddToCatalogUpdateDTO' + ${iStatPr.index}"
+                           th:id="'productDateAddToCatalogUpdateDTO' + ${iStatPr.count}"
                            th:field="*{dateAddToCatalog}"
                            class="form-control"
                            readonly/>

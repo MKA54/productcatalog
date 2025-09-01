@@ -1,9 +1,10 @@
 "use strict";
 
+var saveChangeUpdateCategoryButton;
 window.jQuery(window).on('load', function () {
-    function saveChange(id) {
-        const name = window.jQuery("#categoryName" + id).val();
-        const description = window.jQuery("#categoryDescription" + id).val();
+    saveChangeUpdateCategoryButton = function saveChangeUpdateCategory(id) {
+        const name = window.jQuery("#categoryUpdateName" + id).val();
+        const description = window.jQuery("#categoryUpdateDescription" + id).val();
 
         window.jQuery.ajax({
             url: 'http://localhost:8080/update-category',
@@ -13,11 +14,11 @@ window.jQuery(window).on('load', function () {
                 name: name,
                 description: description
             },
-            success: function (response) {
-                console.log('Успех:', response);
+            success: function () {
+                window.location.href = '/';
             },
-            error: function (error) {
-                console.error('Ошибка:', error);
+            error: function () {
+
             }
         });
     }

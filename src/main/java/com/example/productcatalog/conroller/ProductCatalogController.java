@@ -36,10 +36,6 @@ public class ProductCatalogController {
 
         model.addAttribute("categoriesSelectProduct", categoriesSelectProduct);
 
-        if (model.getAttribute("categoryUpdateDTO") == null) {
-            model.addAttribute("categoryUpdateDTO", new CategoryDTO());
-        }
-
         if (model.getAttribute("productUpdateDTO") == null) {
             model.addAttribute("productUpdateDTO", new ProductDTO());
         }

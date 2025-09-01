@@ -21,7 +21,7 @@
     <h1>Каталог товаров</h1>
 
     <h2 class="mt-4">Категории</h2>
-    <div th:insert="${'tables/table_categories'}::table_categories(categories=${categories}, categoryUpdateDTO=${categoryUpdateDTO})"></div>
+    <div th:insert="${'tables/table_categories'}::table_categories(categories=${categories})"></div>
 
     <h2>Форма добавления категории</h2>
     <div th:insert="${'forms/form_add_category'}::form_add_category(categoryDTO=${categoryDTO})"></div>

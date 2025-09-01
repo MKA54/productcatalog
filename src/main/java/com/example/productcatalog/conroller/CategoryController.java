@@ -10,12 +10,13 @@ import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import lombok.AllArgsConstructor;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
-import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 @Controller
 @CrossOrigin(origins = "*", allowedHeaders = "*")
@@ -28,15 +29,14 @@ public class CategoryController {
 
     @Operation(summary = "Обновить")
     @PostMapping("/update-category")
-    public String updateCategory(@RequestParam("id") @NotNull Long id,
-                                 @RequestParam("name") @NotNull @NotBlank String name,
-                                 @RequestParam("description") String description) {
+    @ResponseBody
+    public ResponseEntity<String> updateCategory(@RequestParam("id") @NotNull Long id,
+                                                 @RequestParam("name") @NotNull @NotBlank String name,
+                                                 @RequestParam("description") String description) {
         if (categoryService.getCategoryById(id) == null) {
-            return "redirect:/";
+            return ResponseEntity.status(HttpStatus.BAD_REQUEST)
+                    .body("Ошибка при обновлении категории: " + id);
         }
-
-        System.out.println("Параметры  " + id + " " + name + " " + description);
-        System.out.println(categoryService.getCategoryById(id));
 
         categoryService.updateCategory(CategoryDTO.builder().
                 id(id).
@@ -45,15 +45,12 @@ public class CategoryController {
                 isUpdate(false).
                 build());
 
-        System.out.println(categoryService.getCategoryById(id));
-
-        return "redirect:/";
+        return ResponseEntity.ok("Успешно обновлено");
     }
 
     @Operation(summary = "Перевести в состояние обновления")
     @GetMapping("/is-update-category")
-    public String isUpdateCategory(@RequestParam("id") @NotNull Long id,
-                                   RedirectAttributes redirectAttributes) {
+    public String isUpdateCategory(@RequestParam("id") @NotNull Long id) {
         CategoryDTO categoryDTO = categoryService.getCategoryById(id);
 
         if (categoryDTO == null) {
@@ -62,15 +59,6 @@ public class CategoryController {
 
         categoryDTO.setUpdate(true);
         categoryService.updateCategory(categoryDTO);
-
-        CategoryDTO categoryUpdateDTO = CategoryDTO.builder()
-                .id(categoryDTO.getId())
-                .name(categoryDTO.getName())
-                .description(categoryDTO.getDescription())
-                .isUpdate(categoryDTO.isUpdate())
-                .build();
-
-        redirectAttributes.addFlashAttribute("categoryUpdateDTO", categoryUpdateDTO);
 
         return "redirect:/";
     }
